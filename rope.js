@@ -1,7 +1,7 @@
 /* A rope of two strands, drawn on a canvas. One strand for each brother.
    The caller gives the centre line as points {x, y, z} (z: what passes over what). */
 const Rope = (() => {
-  const INK = '#2c1238', LIGHT = ['#fff0e4', '#7fe0d2'], DARK = ['#f3cdb9', '#48b9ab'];
+  const INK = '#21101a', LIGHT = ['#fff2e0', '#ffc62e'], DARK = ['#efcba8', '#dd960f'];
   const TAU = Math.PI * 2;
 
   const now = { sharp: 2 }; // lowered while moving on slow phones
@@ -32,7 +32,7 @@ const Rope = (() => {
     if (n < 3) return;
     if (o.shadow !== 0) {
       c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x + r * .7, q.y + r * 1.25));
-      c.lineWidth = r * 2.7; c.lineJoin = 'round'; c.strokeStyle = 'rgba(44,18,56,.2)'; c.stroke();
+      c.lineWidth = r * 2.7; c.lineJoin = 'round'; c.strokeStyle = 'rgba(33,16,26,.22)'; c.stroke();
     }
     // Each strand is cut into runs, on the front or at the back of the rope, painted from back to front.
     for (let k = 0; k < 2; k++) {
@@ -56,7 +56,7 @@ const Rope = (() => {
       if (all.length < 2) continue;
       c.beginPath(); all.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y));
       c.lineWidth = r * 1.95; c.strokeStyle = INK; c.stroke();
-      c.lineWidth = r * 1.42; c.strokeStyle = (u.up ? LIGHT : DARK)[u.k]; c.stroke();
+      c.lineWidth = r * 1.42; c.strokeStyle = (u.up ? o.light || LIGHT : o.dark || DARK)[u.k]; c.stroke();
     }
   }
 

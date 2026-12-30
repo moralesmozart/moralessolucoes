@@ -51,7 +51,7 @@
       // the label hangs from the lowest piece of rope above it
       const from = p.reduce((a, q) => Math.abs(q.x - low.x) < 9 && q.y > a.y ? q : a, { x: low.x, y: 0 });
       c.beginPath(); c.moveTo(from.x, from.y); c.quadraticCurveTo(from.x, (from.y + low.y) / 2, low.x, low.y + 12);
-      c.lineWidth = 3; c.strokeStyle = '#2c1238'; c.stroke();
+      c.lineWidth = 3; c.strokeStyle = '#21101a'; c.stroke();
       tag.style.transform = `translate(${low.x - tag.offsetWidth / 2}px,${cv.offsetTop + low.y}px) rotate(${tilt}deg)`;
       tag.style.visibility = 'visible';
     }
@@ -134,14 +134,26 @@
     Rope.draw(c, line, { r });
   });
 
-  once('bow', 2300, ({ c, w, h }, p) => {
-    const s = Math.min(w / 460, h / 330), r = Math.max(9, Math.min(15, w / 60)), X = w / 2, Y = h * .47, t = 1 - ease(p);
-    const P = (x, y, z = 0) => [X + x * s, Y + y * s, z];
-    const bow = Rope.through([[-40, h * .95], P(-150, 118), P(-60, 62), P(0, 0, -1), P(-78, -74), P(-172, -84), P(-196, -8), P(-104, 30), P(0, 2, 0), P(104, 30), P(196, -8), P(172, -84), P(78, -74), P(0, 0, 1), P(60, 62), P(150, 118), [w + 40, h * .95]], 30);
-    Rope.draw(c, Rope.tangle(bow, { at: .5, width: .36, size: 92 * s, t: t * .9, seed: 2 }), { r });
-    if (p > .8) {
-      const g = clamp((p - .8) / .2);
-      Rope.draw(c, Rope.through([P(-19, -30 * g), P(-5, -34 * g, 1), P(15, -14 * g, 1), P(12, 20 * g, 1), P(-6, 32 * g)], 14), { r: r * .95, shadow: 0 });
+  /* One rope traced around a grid of dots, over and under, until it has passed every one: the way sona are drawn.
+     With no common factor between columns and rows, a single line covers the whole grid. */
+  once('sona', 4200, ({ c, w, h }, p) => {
+    const cols = w > 820 ? 7 : 5, rows = 3, pad = 34, u = Math.min((w - 44) / (cols * 2), (h - pad - 70) / (rows * 2));
+    const X = w / 2 - cols * u, Y = pad, r = Math.max(6.5, Math.min(13, u * .235)), W = cols * 2, H = rows * 2;
+    const fold = (v, m) => { const k = ((v % (2 * m)) + 2 * m) % (2 * m); return k > m ? 2 * m - k : k; };
+    const grow = clamp(p * 6);
+    c.fillStyle = '#21101a';
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { c.beginPath(); c.arc(X + (2 * i + 1) * u, Y + (2 * j + 1) * u, u * .17 * grow, 0, 7); c.fill(); }
+    if (p < .12) return;
+    const pts = [[-40, h - 22, 0], [w / 2 - u * 2.2, h - 34, 0]], n = 4 * cols * rows;
+    for (let s = .5; s < n; s += .5) {
+      if (s % 1 === 0) { // leave the corners out, so that the turns are round
+        const a = fold(cols + s, W), b = fold(H + s, H); if (a === 0 || a === W || b === 0 || b === H) continue;
+      }
+      const a = fold(cols + s, W), b = fold(H + s, H), up = (fold(cols + s + .1, W) - fold(cols + s - .1, W)) * (fold(H + s + .1, H) - fold(H + s - .1, H)) > 0;
+      pts.push([X + a * u, Y + b * u, (up ? 1 : -1) * Math.cos(Math.PI * a)]);
     }
+    pts.push([w / 2 + u * 2.2, h - 34, 0], [w + 40, h - 22, 0]);
+    const all = Rope.through(pts, 8), q = (p - .12) / .88;
+    Rope.draw(c, all.slice(0, Math.max(3, Math.ceil(all.length * (q < .5 ? 2 * q * q : 1 - 2 * (1 - q) ** 2)))), { r, light: ['#fff2e0', '#f24e30'], dark: ['#efcba8', '#b93219'] });
   });
 }
