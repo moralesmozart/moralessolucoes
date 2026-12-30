@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#exemplos">Ir para o conteúdo</a>
@@ -54,32 +54,59 @@
       <p>Gente boa que perde tempo com o que já devia estar resolvido. Veja como três nós ficam depois de desatados.</p>
     </div>
 
-    <article data-scene="hotel">
-      <div class="pic"><svg viewBox="0 0 720 460" role="img" aria-label="Quarto de hotel com uma televisão que dá as boas-vindas à hóspede pelo nome"></svg></div>
+    <article class="ok" data-scene="hotel">
+      <div class="pic"><svg viewBox="0 0 720 460" role="img" data-tied="Quarto de hotel com a televisão sem sinal e os cabos emaranhados" aria-label="Quarto de hotel com uma televisão que dá as boas-vindas à hóspede pelo nome"></svg></div>
       <div class="txt">
-        <p class="state done">Demonstração pronta</p>
-        <h3>O quarto que recebe pelo nome</h3>
-        <p>Um sistema para as televisões do hotel. Cada quarto dá as boas-vindas ao hóspede, e o hotel muda tudo a partir de um só lugar.</p>
+        <div class="turn">
+          <div class="tied">
+            <p class="state">O nó</p>
+            <h3>O quarto que não diz nada</h3>
+            <p>O hóspede chega de viagem, liga a televisão e ninguém lhe dá as boas-vindas. Para mudar um simples aviso, alguém tem de ir de quarto em quarto.</p>
+          </div>
+          <div class="free">
+            <p class="state done">Demonstração pronta</p>
+            <h3>O quarto que recebe pelo nome</h3>
+            <p>Um sistema para as televisões do hotel. Cada quarto dá as boas-vindas ao hóspede, e o hotel muda tudo a partir de um só lugar.</p>
+          </div>
+        </div>
         <div class="sw"></div>
       </div>
     </article>
 
-    <article data-scene="food">
-      <div class="pic"><svg viewBox="0 0 720 460" role="img" aria-label="Balcão de restaurante com os pedidos em ordem e as refeições prontas"></svg></div>
+    <article class="ok" data-scene="food">
+      <div class="pic"><svg viewBox="0 0 720 460" role="img" data-tied="Balcão de restaurante com os pedidos espalhados e a comida fora do lugar" aria-label="Balcão de restaurante com os pedidos em ordem e as refeições prontas"></svg></div>
       <div class="txt">
-        <p class="state">Uma ideia nossa</p>
-        <h3>Nenhum pedido fica para trás</h3>
-        <p>Imagine cada pedido na ordem certa, do balcão à cozinha, e o cliente que sabe logo quando o seu está pronto.</p>
+        <div class="turn">
+          <div class="tied">
+            <p class="state">O nó</p>
+            <h3>Quem pediu primeiro?</h3>
+            <p>Os papéis misturam-se, a comida arrefece no balcão e o cliente pergunta outra vez pelo pedido que ninguém encontra.</p>
+          </div>
+          <div class="free">
+            <p class="state">Uma ideia nossa</p>
+            <h3>Nenhum pedido fica para trás</h3>
+            <p>Imagine cada pedido na ordem certa, do balcão à cozinha, e o cliente que sabe logo quando o seu está pronto.</p>
+          </div>
+        </div>
         <div class="sw"></div>
       </div>
     </article>
 
-    <article data-scene="school">
-      <div class="pic"><svg viewBox="0 0 720 460" role="img" aria-label="Crianças em fila, cada uma na sua vez, à porta da escola"></svg></div>
+    <article class="ok" data-scene="school">
+      <div class="pic"><svg viewBox="0 0 720 460" role="img" data-tied="Crianças amontoadas à porta da escola" aria-label="Crianças em fila, cada uma na sua vez, à porta da escola"></svg></div>
       <div class="txt">
-        <p class="state">Uma ideia nossa</p>
-        <h3>A fila que anda com calma</h3>
-        <p>Imagine a escola sem confusão à porta. Cada família sabe qual é a sua vez, e ninguém empurra para ser visto.</p>
+        <div class="turn">
+          <div class="tied">
+            <p class="state">O nó</p>
+            <h3>Todos à porta, ninguém na sua vez</h3>
+            <p>À hora da saída, todos chegam ao mesmo tempo. Uns empurram, outros esperam sem saber quanto falta, e as crianças ficam no meio.</p>
+          </div>
+          <div class="free">
+            <p class="state">Uma ideia nossa</p>
+            <h3>A fila que anda com calma</h3>
+            <p>Imagine a escola sem confusão à porta. Cada família sabe qual é a sua vez, e ninguém empurra para ser visto.</p>
+          </div>
+        </div>
         <div class="sw"></div>
       </div>
     </article>
@@ -137,8 +164,8 @@
   <p>Angola e Brasil, na mesma linha.</p>
   <p><a data-wa href="https://wa.me/244947589401?text=Ol%C3%A1%2C%20Morales%20Solu%C3%A7%C3%B5es!%20Quero%20a%20ajuda%20de%20voc%C3%AAs%20para%20resolver%20ou%20otimizar%20algo%20na%20minha%20empresa." target="_blank" rel="noopener">+244 947 589 401</a></p>
 </footer>
-<script src="rope.js"></script>
-<script src="scenes.js"></script>
-<script src="main.js"></script>
+<script src="rope.js?v=3"></script>
+<script src="scenes.js?v=3"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

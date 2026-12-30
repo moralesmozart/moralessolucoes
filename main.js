@@ -89,16 +89,16 @@
     if (!calm) timer = setTimeout(() => { if (!touched && scrollY < innerHeight * .5) untie(); }, 1900);
   }
 
-  /* Before and after, in the three scenes */
+  /* Before and after, in the three scenes: the drawing and the text change together */
   for (const a of document.querySelectorAll('[data-scene]')) {
-    const box = a.querySelector('.sw');
-    const set = ok => { a.classList.toggle('ok', ok); [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', String(!!i === ok))); };
+    const box = a.querySelector('.sw'), art = a.querySelector('.pic svg'), free = art.getAttribute('aria-label');
+    const set = ok => { a.classList.toggle('ok', ok); art.setAttribute('aria-label', ok ? free : art.dataset.tied); [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', String(!!i === ok))); };
     ['Com o nó', 'Desatado'].forEach((s, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => { used = true; set(!!i); }; box.append(b);
     });
     let used = false;
     set(calm);
-    if (!calm) seen(a.querySelector('.pic'), () => setTimeout(() => used || set(true), 1100), .55);
+    if (!calm) seen(a.querySelector('.pic'), () => setTimeout(() => used || set(true), 4500), .55);
   }
 
   /* A drawing that plays once when it is reached, and is redrawn when the size changes */
